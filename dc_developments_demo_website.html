@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC Developments | Property Development & Construction</title>
+  <meta name="description" content="DC Developments demo website for a professional development and construction business." />
+  <style>
+    :root{
+      --navy:#0f172a;
+      --navy-2:#1e293b;
+      --gold:#c9a35c;
+      --gold-2:#e4c98b;
+      --white:#ffffff;
+      --off:#f8fafc;
+      --soft:#eef2f7;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#dbe3ee;
+      --shadow:0 18px 45px rgba(15,23,42,.12);
+      --radius:24px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--white);
+      line-height:1.55;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(var(--max), calc(100% - 32px));margin:0 auto}
+
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(15,23,42,.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;letter-spacing:.4px}
+    .logo{
+      width:46px;height:46px;border-radius:16px;
+      display:grid;place-items:center;font-weight:800;
+      background:linear-gradient(135deg,var(--gold),var(--gold-2));
+      color:var(--navy);box-shadow:0 10px 25px rgba(201,163,92,.35);
+    }
+    .navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .navlinks a{color:rgba(255,255,255,.9);font-size:14px}
+    .navlinks a:hover{color:#fff}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:13px 20px;border-radius:999px;font-weight:700;
+      transition:.25s ease;border:1px solid transparent;cursor:pointer;
+    }
+    .btn-primary{background:var(--gold);color:var(--navy)}
+    .btn-primary:hover{transform:translateY(-1px);background:#d8b778}
+    .btn-secondary{border:1px solid rgba(255,255,255,.28);color:#fff}
+    .btn-secondary:hover{background:rgba(255,255,255,.08)}
+    .btn-dark{background:var(--navy);color:#fff}
+
+    .hero{
+      color:#fff;
+      background:
+        linear-gradient(rgba(15,23,42,.62), rgba(15,23,42,.82)),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-grid{
+      min-height:88vh;
+      display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;
+      padding:80px 0;
+    }
+    .eyebrow{
+      display:inline-block;padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+      font-size:13px;margin-bottom:14px;
+    }
+    h1{font-size:clamp(42px, 6vw, 78px);line-height:1.02;margin:0 0 16px}
+    .hero p{font-size:18px;color:rgba(255,255,255,.9);max-width:700px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat{
+      background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);
+      border-radius:22px;padding:20px;
+    }
+    .stat strong{display:block;font-size:28px;margin-bottom:6px}
+    .hero-card{
+      background:rgba(255,255,255,.97);color:var(--text);padding:28px;border-radius:28px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card h3{margin:0 0 8px;font-size:28px}
+    .hero-card p{color:var(--muted);margin:0 0 18px}
+    .mini-list{display:grid;gap:12px}
+    .mini-item{
+      padding:14px 16px;border-radius:18px;background:var(--off);border:1px solid var(--line);
+      display:flex;justify-content:space-between;gap:16px;align-items:center;
+    }
+    .mini-item span:last-child{font-weight:700;color:var(--navy)}
+
+    section{padding:82px 0}
+    .section-head{max-width:720px;margin-bottom:34px}
+    .section-head .tag{
+      display:inline-block;background:#fff5df;color:#8b6b2f;border:1px solid #f3dfb1;
+      padding:8px 12px;border-radius:999px;font-size:13px;margin-bottom:10px;
+    }
+    h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px;line-height:1.08}
+    .section-head p{margin:0;color:var(--muted);font-size:17px}
+
+    .about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+    .image-card img,.project-card img{border-radius:26px;box-shadow:var(--shadow);height:100%;object-fit:cover}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+    .feature{
+      background:var(--off);border:1px solid var(--line);padding:18px;border-radius:22px;
+      box-shadow:0 8px 18px rgba(15,23,42,.04);
+    }
+    .feature h4{margin:0 0 8px;font-size:18px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    .services{background:linear-gradient(180deg,#f8fafc, #eef3f8)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{
+      background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);
+    }
+    .service .icon{
+      width:52px;height:52px;border-radius:16px;background:#fff5df;color:#8b6b2f;
+      display:grid;place-items:center;font-size:24px;margin-bottom:14px;
+    }
+    .service h3{margin:0 0 10px;font-size:22px}
+    .service p{margin:0;color:var(--muted)}
+
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project-card{
+      border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow)
+    }
+    .project-card img{height:260px;width:100%}
+    .project-body{padding:20px}
+    .project-body h3{margin:0 0 8px;font-size:22px}
+    .project-body p{margin:0 0 12px;color:var(--muted)}
+    .project-body .meta{font-size:13px;color:#8b6b2f;font-weight:700}
+
+    .cta{
+      background:
+        linear-gradient(rgba(15,23,42,.9), rgba(15,23,42,.9)),
+        url('https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color:#fff;
+    }
+    .cta-box{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:30px;padding:38px;background:rgba(255,255,255,.05)
+    }
+    .cta-box p{color:rgba(255,255,255,.84);max-width:760px}
+
+    .contact-wrap{
+      background:var(--off);border:1px solid var(--line);border-radius:28px;padding:26px;
+      box-shadow:var(--shadow)
+    }
+    .contact-list{display:grid;gap:12px;margin-top:18px}
+    .contact-item{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px
+    }
+    .contact-item strong{display:block;margin-bottom:4px}
+    .contact-item span{color:var(--muted)}
+    .contact-form{display:grid;gap:12px}
+    input, textarea{
+      width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+      font:inherit;background:#fff
+    }
+    textarea{min-height:130px;resize:vertical}
+
+    footer{background:var(--navy);color:#fff;padding:28px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+    .footer-inner p{margin:0;color:rgba(255,255,255,.78)}
+
+    @media (max-width: 980px){
+      .hero-grid,.about-grid,.contact-grid,.service-grid,.project-grid{grid-template-columns:1fr}
+      .features,.stats{grid-template-columns:1fr 1fr}
+      .nav{align-items:flex-start;flex-direction:column}
+      .hero-grid{min-height:auto;padding:62px 0}
+    }
+    @media (max-width: 640px){
+      h1{font-size:42px}
+      .features,.stats{grid-template-columns:1fr}
+      section{padding:64px 0}
+      .hero-card,.contact-wrap,.cta-box,.service,.project-card{border-radius:22px}
+      .container{width:min(var(--max), calc(100% - 22px))}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="logo">DC</div>
+        <div>
+          <div>DC DEVELOPMENTS</div>
+          <small style="color:rgba(255,255,255,.7);font-weight:400">Built on quality. Driven by vision.</small>
+        </div>
+      </a>
+      <nav class="navlinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Professional Property Development & Construction</span>
+        <h1>We build modern spaces with lasting value.</h1>
+        <p>DC Developments is a premium demo website for a development and construction business focused on quality workmanship, smart planning, reliable project delivery, and beautiful end results.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>10+</strong><span>Years combined site experience</span></div>
+          <div class="stat"><strong>50+</strong><span>Residential & commercial builds</span></div>
+          <div class="stat"><strong>100%</strong><span>Commitment to quality and delivery</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>What we do</h3>
+        <p>From concept to completion, we manage every phase of the build with precision and professionalism.</p>
+        <div class="mini-list">
+          <div class="mini-item"><span>Residential Development</span><span>Homes & estates</span></div>
+          <div class="mini-item"><span>Commercial Construction</span><span>Retail & office</span></div>
+          <div class="mini-item"><span>Renovations & Upgrades</span><span>Modern finishes</span></div>
+          <div class="mini-item"><span>Project Management</span><span>Start to finish</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">About DC Developments</span>
+        <h2>A strong foundation for every project.</h2>
+        <p>DC Developments is positioned as a trusted development partner delivering refined residential, commercial, and renovation projects with a strong focus on detail, communication, and practical execution.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="image-card">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80" alt="Construction professionals on site" />
+        </div>
+        <div>
+          <h2 style="font-size:38px">Built with professionalism, precision, and pride.</h2>
+          <p style="color:var(--muted)">This demo layout showcases a modern brand identity for a construction business that wants to look premium, reliable, and established. It is designed to impress potential clients and make the company feel polished from the first click.</p>
+          <div class="features">
+            <div class="feature">
+              <h4>Quality Workmanship</h4>
+              <p>High standards in every detail, from planning and structure to the final finish.</p>
+            </div>
+            <div class="feature">
+              <h4>Reliable Delivery</h4>
+              <p>Clear timelines, practical solutions, and consistent communication throughout the process.</p>
+            </div>
+            <div class="feature">
+              <h4>Modern Design Focus</h4>
+              <p>Smart, clean, contemporary outcomes that suit both residential and commercial environments.</p>
+            </div>
+            <div class="feature">
+              <h4>Client-Centred Approach</h4>
+              <p>Every build is shaped around client goals, budget, functionality, and long-term value.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Services</span>
+        <h2>Complete building and development solutions.</h2>
+        <p>These sections make the business look broad, capable, and fully equipped to handle multiple project types.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service">
+          <div class="icon">🏡</div>
+          <h3>Residential Builds</h3>
+          <p>New homes, estate developments, custom builds, additions, and turnkey residential projects executed with care and precision.</p>
+        </article>
+        <article class="service">
+          <div class="icon">🏢</div>
+          <h3>Commercial Projects</h3>
+          <p>Office spaces, retail units, warehouse upgrades, and commercial developments tailored for function and professional appeal.</p>
+        </article>
+        <article class="service">
+          <div class="icon">🛠️</div>
+          <h3>Renovations</h3>
+          <p>Interior and exterior renovations, structural updates, modern finishes, and value-adding improvements for existing properties.</p>
+        </article>
+        <article class="service">
+          <div class="icon">📐</div>
+          <h3>Project Planning</h3>
+          <p>Site planning, budgeting, scheduling, contractor coordination, and build oversight from the earliest stages.</p>
+        </article>
+        <article class="service">
+          <div class="icon">🧱</div>
+          <h3>Turnkey Solutions</h3>
+          <p>End-to-end delivery covering concept development, construction, finishing, and handover for a smoother client experience.</p>
+        </article>
+        <article class="service">
+          <div class="icon">✅</div>
+          <h3>Maintenance & Upgrades</h3>
+          <p>Ongoing improvements, property refreshes, repairs, and upgrade work that keep spaces functional and looking exceptional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Featured Work</span>
+        <h2>Projects that reflect quality and vision.</h2>
+        <p>These demo projects give the website a professional portfolio feel and help showcase the type of work DC Developments could take on.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Luxury residential project" />
+          <div class="project-body">
+            <div class="meta">Residential Development</div>
+            <h3>Modern Family Residence</h3>
+            <p>A clean, high-end residential build with contemporary finishes, practical layout planning, and elegant curb appeal.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" alt="Commercial office interior" />
+          <div class="project-body">
+            <div class="meta">Commercial Upgrade</div>
+            <h3>Office Space Transformation</h3>
+            <p>A polished commercial renovation designed to improve functionality, workflow, and the overall professional image of the space.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80" alt="Construction site and building project" />
+          <div class="project-body">
+            <div class="meta">Development Project</div>
+            <h3>Mixed-Use Building Concept</h3>
+            <p>A forward-looking project concept combining practical building strategy, strong design lines, and long-term value creation.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2 style="color:#fff">Ready to build something exceptional?</h2>
+        <p>Whether it is a residential build, a commercial space, or a full renovation, DC Developments is positioned as a trusted partner focused on quality, detail, and results. This demo can easily be edited later with your boyfriend’s real details, real photos, and real project history.</p>
+        <a href="#contact" class="btn btn-primary">Start Your Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Contact</span>
+        <h2>Let’s talk about your next development.</h2>
+        <p>I added contact details so it feels like a real business website. These are easy to change later.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-wrap">
+          <h3 style="margin-top:0;font-size:28px">Contact Information</h3>
+          <p style="margin:0;color:var(--muted)">Get in touch for quotes, project discussions, site visits, or partnership opportunities.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <strong>Phone</strong>
+              <span>+27 82 123 4567</span>
+            </div>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>info@dcdevelopments.co.za</span>
+            </div>
+            <div class="contact-item">
+              <strong>Location</strong>
+              <span>Pretoria, Gauteng, South Africa</span>
+            </div>
+            <div class="contact-item">
+              <strong>Business Hours</strong>
+              <span>Monday - Friday | 08:00 - 17:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-wrap">
+          <h3 style="margin-top:0;font-size:28px">Request a Quote</h3>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! This is a demo website form.');">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Project Type">
+            <textarea placeholder="Tell us about your project"></textarea>
+            <button class="btn btn-dark" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="logo">DC</div>
+        <div>
+          <div>DC DEVELOPMENTS</div>
+          <small style="color:rgba(255,255,255,.7);font-weight:400">Professional demo website</small>
+        </div>
+      </div>
+      <p>© 2026 DC Developments. Demo website created for presentation purposes.</p>
+    </div>
+  </footer>
+</body>
+</html>
